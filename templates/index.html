@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Classification & Calories Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div style="text-align: center; margin-bottom: 24px; animation: bounce 2s ease-in-out infinite;">
+                <span style="font-size: 64px;">🍔</span>
+            </div>
+
+            <h1>Food Classification</h1>
+
+            <p>Discover what you're eating! Upload images and get instant food identification with nutritional insights.
+            </p>
+
+            <div
+                style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1)); padding: 16px; border-radius: 12px; margin-bottom: 24px; animation: fadeIn 1s ease;">
+                <p style="margin: 0; color: var(--text); font-size: 14px; line-height: 1.6;">
+                    ✨ <strong>Smart Recognition</strong> using AI<br>
+                    📊 <strong>Instant Nutrition Info</strong><br>
+                    🔐 <strong>Secure & Private</strong>
+                </p>
+            </div>
+
+            <div style="display: grid; gap: 12px;">
+                <a class="btn" href="/login" style="background: linear-gradient(135deg, var(--primary), #ff8a70);">
+                    👤 Login
+                </a>
+                <a class="btn btn-secondary" href="/register"
+                    style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                    ✍️ Register
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</body>
+
+</html>

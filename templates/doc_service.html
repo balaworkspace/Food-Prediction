@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Service - Food Classification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div style="text-align: center; margin-bottom: 24px; font-size: 64px;">👨‍⚕️</div>
+
+            <h1>Doctor Service</h1>
+            <p>Professional medical consultations and personalized health recommendations.</p>
+
+            <div class="result-box"
+                style="margin-top: 24px; background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(255, 107, 107, 0.1));">
+                <h2>👤 User Profile</h2>
+                <div style="margin: 12px 0; line-height: 1.8;">
+                    <p><strong>Name:</strong> {{ name }}</p>
+                    <p><strong>ID:</strong> {{ id }}</p>
+                    <p><strong>Age:</strong> {{ age }}</p>
+                    <p><strong>Gender:</strong> {{ gender }}</p>
+                </div>
+            </div>
+
+            <div class="result-box" style="margin-top: 16px;">
+                <h2>📋 Available Services</h2>
+                <ul style="margin: 12px 0 0 0; padding-left: 20px; line-height: 2;">
+                    <li>Dietary consultations</li>
+                    <li>Health assessments</li>
+                    <li>Nutrition planning</li>
+                    <li>Wellness coaching</li>
+                </ul>
+            </div>
+
+            <div style="display: grid; gap: 10px; margin-top: 28px;">
+                <a class="btn" href="/service"
+                    style="background: linear-gradient(135deg, var(--primary), #ff8a70); text-decoration: none;">
+                    🍔 Back to Food Upload
+                </a>
+                <a class="btn" href="/"
+                    style="background: linear-gradient(135deg, var(--secondary), #48d1c4); text-decoration: none;">
+                    🏠 Home
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
