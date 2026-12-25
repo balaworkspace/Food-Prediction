@@ -1,0 +1,24 @@
+# Personal data: never commit databases or uploaded images
+*.db
+*.sqlite
+*.sqlite3
+instance/
+static/uploads/
+
+# Secrets
+.env
+
+# Python environment and generated files
+Lib/
+Scripts/
+Include/
+venv/
+.venv/
+pyvenv.cfg
+__pycache__/
+*.pyc
+
+# Trained models are too large for GitHub
+*.h5
+*.hdf5
+Model/

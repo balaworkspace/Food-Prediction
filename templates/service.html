@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Food Image - Food Classification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div
+                style="text-align: center; margin-bottom: 24px; font-size: 60px; animation: rotate 3s linear infinite;">
+                📸</div>
+
+            <h1>Upload Your Food</h1>
+            <p>Take or select a photo of your food and let AI identify it with nutritional details!</p>
+
+            <form method="post" action="/predict" enctype="multipart/form-data">
+                <div class="form-group" style="margin-top: 24px;">
+                    <label for="file-input" class="upload-area">
+                        <p style="font-size: 28px; margin-bottom: 8px;">📷</p>
+                        <p><strong>Click to upload or drag & drop</strong></p>
+                        <p style="font-size: 13px; margin-top: 4px; color: #999;">PNG, JPG, GIF (Max 10MB)</p>
+                        <input id="file-input" type="file" name="file" accept="image/*" required>
+                    </label>
+                    <div id="file-name"
+                        style="text-align: center; margin-top: 8px; font-size: 12px; color: var(--primary); display: none;">
+                    </div>
+                </div>
+
+                <button class="btn" type="submit">
+                    ✨ Predict Food & Calories
+                </button>
+            </form>
+
+            <div style="display: grid; gap: 10px; margin-top: 24px;">
+                <a class="btn btn-secondary" href="/service"
+                    style="background: linear-gradient(135deg, var(--secondary), #48d1c4); text-decoration: none;">
+                    🏠 Upload Another
+                </a>
+                <a class="btn btn-secondary" href="/model"
+                    style="background: linear-gradient(135deg, #ff9a56, #ff6a56); text-decoration: none;">
+                    🤖 Model Performance
+                </a>
+            </div>
+
+            <div style="display: grid; gap: 8px; margin-top: 16px;">
+                <a class="btn" href="/"
+                    style="background: linear-gradient(135deg, #667eea, #764ba2); text-decoration: none; font-size: 14px; padding: 10px;">
+                    → Home
+                </a>
+                <form method="post" action="/logout" style="width: 100%;">
+                    <button class="btn" type="submit"
+                        style="background: linear-gradient(135deg, #ff6b6b, #ff4757); font-size: 14px; padding: 10px;">
+                        🚪 Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(10deg) scale(1.1);
+            }
+
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+        }
+    </style>
+
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const fileName = document.getElementById('file-name');
+
+        fileInput.addEventListener('change', function () {
+            if (this.files.length > 0) {
+                fileName.textContent = '✓ ' + this.files[0].name;
+                fileName.style.display = 'block';
+            }
+        });
+
+        // Drag and drop
+        const uploadArea = fileInput.parentElement;
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            uploadArea.style.borderColor = 'var(--primary)';
+            uploadArea.style.background = 'rgba(255, 107, 107, 0.1)';
+        }
+
+        function unhighlight(e) {
+            uploadArea.style.borderColor = 'var(--secondary)';
+            uploadArea.style.background = 'rgba(78, 205, 196, 0.05)';
+        }
+
+        uploadArea.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            let dt = e.dataTransfer;
+            let files = dt.files;
+            fileInput.files = files;
+            const event = new Event('change', { bubbles: true });
+            fileInput.dispatchEvent(event);
+        }
+    </script>
+</body>
+
+</html>
